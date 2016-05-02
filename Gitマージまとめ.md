@@ -159,14 +159,32 @@ commit 直前によく実行する。
 
 ## 競合がどこにあるかをチェックする場合は、git statusかgit ls-files -uを行う。
 
-`$ git status
+$ git status
+
 On branch master
+
 You have unmerged paths.
+
   (fix conflicts and run "git commit")
 
 Unmerged paths:
+
   (use "git add <file>..." to mark resolution)
 
     both modified:      hello.txt
 
-no changes added to commit (use "git add" and/or "git commit -a")`
+no changes added to commit (use "git add" and/or "git commit -a")
+
+# 競合解決
+
+通常であれば、競合したファイルを編集後、ステージ(git add)してcommitすれば良い。（マージマーカなどが残った状態でもこの手順でgitには競合を解決したとして、commit可能になるので注意。
+
+# マージ中断
+
+マージ後（ただし、マージ完了をコミットしていない状態で）マージ前の状態に戻したい場合は
+
+$ git reset --hard HEAD
+
+マージ後（マージ完了をコミットした状態で）マージ前に戻したい時は以下のようにする
+
+$ git reset --hard ORIG_HEAD
