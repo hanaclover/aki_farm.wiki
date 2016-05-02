@@ -23,7 +23,8 @@ git merge ${マージ対象ブランチ}
 
 ### HEAD
 「Git では、HEAD はあなたが作業しているローカルブランチへのポインタとなります。」である。
-git checkoutによってHEADを移動させることができる、
+git checkoutによってHEADを移動させることができる。
+
 （https://git-scm.com/book/ja/v1/Git-%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E6%A9%9F%E8%83%BD-%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E3%81%A8%E3%81%AF）参照
 
 # 競合のあるマージ
@@ -32,36 +33,67 @@ git checkoutによってHEADを移動させることができる、
 
 ***
 $ echo "hello from master" > hello.txt
+
 $ git add hello.txt 
+
 $ git commit -m "hello from master"
+
 $ git checkout -b topic
+
 #topicブランチで編集
+
 $ echo "hello from topic" >> hello.txt 
+
 $ git commit -am "hello from topic"
+
 $ git checkout - 
+
 #masterブランチでも編集
+
 $ echo "hello from master" >> hello.txt  
+
 $ git commit -am "hello from master again"
+
 #同じファイルに対して、マージする、される側両方で編集していることを確認
+
 $ git show-branch
+
 * [master] hello from master again
+
  ! [topic] hello from topic
+
 --
+
 *  [master] hello from master again
+
  + [topic] hello from topic
+
 *+ [master^] hello from master
+
 $ git merge topic
+
 Auto-merging hello.txt
+
 CONFLICT (content): Merge conflict in hello.txt
+
 Automatic merge failed; fix conflicts and then commit the result.
+
 #競合した
+
 $ cat hello.txt 
+
 hello from master
+
 <<<<<<< HEAD
+
 hello from master
+
 =======
+
 hello from topic
+
 >>>>>>> topic
+
 ***
 
 topicでもmasterでも編集したファイルを、masterブランチにいる状態からtopicをマージしようとした場合、以上のように衝突が発生する。
@@ -76,6 +108,7 @@ topicでもmasterでも編集したファイルを、masterブランチにいる
 
 index と working tree の差分を表示するコマンド。
 indexとは、git addした内容を保持するところ。working treeは、自分たちがローカルで実際に編集しているファイルたちのこと。ワーキングコピーとも呼ぶみたいである。
+
 つまりは、gitは基本的に以下のような動作をしている。
 
 ***
@@ -117,3 +150,23 @@ commitの操作を図示すると、
 
 ***
 
+## 次の commit で反映される変更を表示
+
+**git diff --cached**
+
+index と HEAD の差分を表示するコマンド。
+commit 直前によく実行する。
+
+## 競合がどこにあるかをチェックする場合は、git statusかgit ls-files -uを行う。
+
+`$ git status
+On branch master
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+
+    both modified:      hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")`
