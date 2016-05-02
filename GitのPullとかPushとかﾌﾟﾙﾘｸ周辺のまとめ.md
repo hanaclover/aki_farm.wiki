@@ -1,4 +1,5 @@
 # GithubであるプロジェクトをForkしてからPull Requestをするまでの流れ
+http://www.machu.jp/diary/20100703.html#p01
 ## Fork する
 
 GithubでForkしたいプロジェクトまで行って、右上にあるForkボタンを押します。今回、 https://github.com/apache/incubator-cordova-docs をForkしたので、私のGithubアカウントkeiko713上では https://github.com/keiko713/incubator-cordova-docs というリポジトリが作成されます。
@@ -50,11 +51,23 @@ master は git でのデフォルトのブランチ名。
 GitHub への反映には git push を使ったけど、逆に GitHub から最新のコミットを取得するには git pull を使う。2台以上のマシンで開発する場合は、 git pull で GitHub から最新のコミットを取得し、ローカルで修正し、 git push で GitHub へ反映するというフローになる。
 
 `$ git pull`
+
 `remote: Counting objects: 3, done.`
+
 `remote: Total 3 (delta 0), reused 0 (delta 0)`
+
 `Unpacking objects: 100% (3/3), done.`
+
 `From github.com:machu/test`
+
  `+ db57cb3...a68e87c master     -> origin/master  (forced update)`
+
 `Auto-merging a`
+
 `Merge made by recursive.`
+
 `ローカルとリモートで別々に修正していると、自動的にファイルがマージされる。`
+
+# git でのブランチとリポジトリ
+
+ところで、 git pull の時は git pull origin master と指定していなかった。 実は git push origin master も、2回目からは git push とだけ指定すればいい。 git push で引数を省略すると、ローカルリポジトリとリモートリポジトリの両方にあるブランチを対象に push を実行する。 最初の git push でリポジトリとブランチ名を明記したのは、最初はリモートのリポジトリに1つもブランチが存在しないから。 1回目の push で GitHub 上にも master ブランチが作られるので、 2回目以降はブランチ名を指定しなくてOKになる。
