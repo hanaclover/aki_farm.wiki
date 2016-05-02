@@ -63,8 +63,6 @@ $ git show-branch
 
  ! [topic] hello from topic
 
---
-
 *  [master] hello from master again
 
  + [topic] hello from topic
