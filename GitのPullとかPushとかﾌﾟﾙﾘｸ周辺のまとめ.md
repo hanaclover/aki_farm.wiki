@@ -15,6 +15,8 @@ cd incubator-cordova-docs
 
 git checkout -b [your_branch_name]
 
+＞＞＞git checkout コマンドに -b オプションを付けることでブランチの名前を付けることができる
+
 ## ファイルを編集する
 
 ## commit する
@@ -26,3 +28,33 @@ git commit -am 'Translate files related to hoge'
 ## pushする
 
 git push origin [your_branch_name]
+
+注意深く読んでいた人は気がついたかもしれないけど、 git push で GitHub へ反映するときに origin と master という2つの引数を指定している。
+
+**$ git push origin master**
+
+git push の書式は以下の通り。
+
+**$ git push <リモートリポジトリ名> <ブランチ名>**
+
+つまり、先ほどのコマンドは origin というリポジトリに master というブランチを push してね、という命令になる。 Subversion はリポジトリが1つなのでわざわざリモートリポジトリ名を指定する必要はないけど、 Git は複数のリポジトリと連携するためにリモートリポジトリ名を指定する必要がある。
+
+origin というのは、複製元リポジトリ (今回は git@github.com:machu/test.git) の別名。 git では clone コマンドでリポジトリを複製したときに、自動的に複製元のリモートリポジトリ名に origin という別名が付けられる。 そのため、以下のようにリポジトリ名をそのまま書いても、同じ意味になる。
+
+**$ git push git@github.com:machu/test.git master**
+
+master は git でのデフォルトのブランチ名。
+
+# リモートリポジトリ (GitHub) からの取得 (git pull)
+
+GitHub への反映には git push を使ったけど、逆に GitHub から最新のコミットを取得するには git pull を使う。2台以上のマシンで開発する場合は、 git pull で GitHub から最新のコミットを取得し、ローカルで修正し、 git push で GitHub へ反映するというフローになる。
+
+`$ git pull`
+`remote: Counting objects: 3, done.`
+`remote: Total 3 (delta 0), reused 0 (delta 0)`
+`Unpacking objects: 100% (3/3), done.`
+`From github.com:machu/test`
+ `+ db57cb3...a68e87c master     -> origin/master  (forced update)`
+`Auto-merging a`
+`Merge made by recursive.`
+`ローカルとリモートで別々に修正していると、自動的にファイルがマージされる。`
